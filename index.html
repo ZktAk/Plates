@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1b1c1f">
+  <meta name="description" content="Work out barbell and plate-loaded machine weights.">
+
+  <!-- Home Screen app settings (iPhone + Android) -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Plates">
+
+  <title>Gym Weight Calculator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <h1>Gym Weight Calculator</h1>
+    </header>
+
+    <!-- 1. Barbell controls -->
+    <section class="panel" aria-labelledby="bar-heading">
+      <h2 id="bar-heading">Barbell</h2>
+      <label class="check">
+        <input type="checkbox" id="use-bar" checked>
+        <span>Use barbell</span>
+      </label>
+
+      <div class="bar-select-row" id="bar-select-row">
+        <label for="bar-type" class="visually-hidden">Barbell type</label>
+        <select id="bar-type">
+          <option value="45">Olympic bar — 45 lb</option>
+          <option value="35">Women’s Olympic bar — 35 lb</option>
+          <option value="custom">Custom</option>
+        </select>
+
+        <div class="custom-bar" id="custom-bar-wrap" hidden>
+          <label for="custom-bar" class="visually-hidden">Custom bar weight in pounds</label>
+          <input type="number" id="custom-bar" inputmode="decimal" min="0" step="any" value="25" disabled>
+          <span class="unit">lb</span>
+        </div>
+      </div>
+      <p class="message is-error" id="bar-error" role="alert" hidden></p>
+    </section>
+
+    <!-- 2. Plate-loading visualization -->
+    <section class="panel viz-panel" aria-labelledby="viz-heading">
+      <div class="panel-head">
+        <h2 id="viz-heading">Loading</h2>
+        <div class="segmented" role="radiogroup" aria-label="Plate appearance">
+          <label>
+            <input type="radio" name="plate-style" value="color" checked>
+            <span>Colored</span>
+          </label>
+          <label>
+            <input type="radio" name="plate-style" value="black">
+            <span>Black</span>
+          </label>
+        </div>
+      </div>
+      <svg id="viz" class="viz" role="img" aria-label="Plate loading diagram"></svg>
+      <p class="viz-caption" id="viz-caption"></p>
+    </section>
+
+    <!-- 3. Plate selectors -->
+    <section class="panel" aria-labelledby="plates-heading">
+      <h2 id="plates-heading">Plates per side</h2>
+      <ul class="plate-list" id="plate-list"></ul>
+    </section>
+
+    <!-- 4. Total weight input and result -->
+    <section class="panel total-panel" aria-labelledby="total-label">
+      <form id="total-form" novalidate>
+        <label for="total" id="total-label" class="total-label">Total weight</label>
+        <div class="total-row">
+          <div class="total-input-wrap">
+            <input type="number" id="total" inputmode="decimal" step="any" min="0" autocomplete="off">
+            <span class="unit">lb</span>
+          </div>
+          <button type="submit" class="btn btn-primary">Load plates</button>
+        </div>
+        <p class="hint">Type a target weight, then press Enter or “Load plates” to fill in the plates.</p>
+        <p class="message" id="total-message" aria-live="polite" hidden></p>
+      </form>
+      <dl class="breakdown" id="breakdown"></dl>
+    </section>
+
+    <!-- 5. Reset -->
+    <button type="button" id="reset" class="btn btn-reset">Reset</button>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
